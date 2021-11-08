@@ -1,0 +1,4 @@
+[![Docker WebApp - Develop](https://github.com/khaneliman/austin-horstman-angular/actions/workflows/docker-publish-webapp-dev.yml/badge.svg)](https://github.com/khaneliman/austin-horstman-angular/actions/workflows/docker-publish-webapp-dev.yml)
+[![Docker WebApp - Master](https://github.com/khaneliman/austin-horstman-angular/actions/workflows/docker-publish-webapp.yml/badge.svg)](https://github.com/khaneliman/austin-horstman-angular/actions/workflows/docker-publish-webapp.yml)
+[![.NET WebApp Build](https://github.com/khaneliman/austin-horstman-angular/actions/workflows/dotnet-webapp.yml/badge.svg)](https://github.com/khaneliman/austin-horstman-angular/actions/workflows/dotnet-webapp.yml)
+[![.NET WebApi Build](https://github.com/khaneliman/austin-horstman-angular/actions/workflows/dotnet-webapi.yml/badge.svg)](https://github.com/khaneliman/austin-horstman-angular/actions/workflows/dotnet-webapi.yml)
