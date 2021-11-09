@@ -16,12 +16,10 @@
 # Feature improving aliases
 
 ## Git Flow Operations
-### Add and commit all
-	ac = !git add . && git commit -am
 ### Commit all, commit all with message, add and commit all, amend commit 
 	ca = commit -a --verbose
 	cam = commit -a -m
-	cm = !git add -A && git commit -m
+	ac = !git add . && git commit -am
 	m = commit --amend --verbose
 ### Checkout, create and checkout new branch, checkout master, checkout develop
 	cob = checkout -b
