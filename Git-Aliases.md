@@ -1,22 +1,29 @@
-## Random
----
-### Random dad joke if typo on git add 
-	dad = !curl https://icanhazdadjoke.com/ && echo 
+# Shortening aliases
+### Add file, add and commit all, add patch
+    a = add
+	ap = add -p
+### Commit, checkout, and push
+    c = commit --verbose
+	co = checkout 
+    p = push
+### Stash and list stashes
+	st = stash
+	stl = stash list
+### Diff, diff stat, diff cached
+	d = diff
+	ds = diff --stat
+	dc = diff --cached
+# Feature improving aliases
 
 ## Git Flow Operations
----
-### Add file, add and commit all, add patch
-	a = add
+### Add and commit all
 	ac = !git add . && git commit -am
-	ap = add -p
-### Commit, commit all, commit all ?, amend commit 
-	c = commit --verbose
+### Commit all, commit all with message, add and commit all, amend commit 
 	ca = commit -a --verbose
 	cam = commit -a -m
-	m = commit --amend --verbose
 	cm = !git add -A && git commit -m
+	m = commit --amend --verbose
 ### Checkout, create and checkout new branch, checkout master, checkout develop
-	co = checkout 
 	cob = checkout -b
 	com = checkout master
 	cod = checkout develop
@@ -26,26 +33,15 @@
 	save = !git add -A && git commit -m 'SAVEPOINT' 
 ### Creates a wip commit
 	wip = !git add -u && git commit -m "WIP" 
-### Modify current commit
-	amend = commit -a --amend 
 ### Go back a single commit
 	undo = reset HEAD~1 --mixed 
-### Stash and list stashes
-	st = stash
-	stl = stash list
-### Diff, diff stat, diff cached
-	d = diff
-	ds = diff --stat
-	dc = diff --cached
+
 ### Reset working directory discarding/removing all files
 	res = !git reset --hard 
 ### Pushes current branch
 	done = !git push origin HEAD 
 ### Create a silent savepoint commit and reset back a commit
 	wipe = !git add -A && git commit -qm 'WIPE SAVEPOINT' && git reset HEAD~1 --hard 
-### ?
-	bclean = "!f() { DEFAULT=$(git default); git branch --merged ${1-$DEFAULT} | grep -v " ${1-$DEFAULT}$" | xargs git branch -d; }; f" 
-	bdone = "!f() { DEFAULT=$(git default); git checkout ${1-$DEFAULT} && git up && git bclean ${1-$DEFAULT}; }; f"
 
 ### Branch Delete: 
 >This checks out your local master branch and deletes all local branches that have already been merged to master
@@ -63,12 +59,13 @@
 	po = !echo 'Ah push it' && git push origin && echo 'PUSH IT REAL GOOD'
 ### Add current branch to remote ??
 	rao = remote add origin
+### Merge Test
 	mergetest = "!f(){ git merge --no-commit --no-ff \"$1\"; git merge --abort; echo \"Merge aborted\"; };f "
-### Rebase interactive aggainst master
+### Rebase interactive against master and dev
 	ria = !git rebase -i 'git merge-base HEAD master'
+    rid = !git rebase -i 'git merge-base HEAD master'
 
 ## History / Listing
----
 
 ### One-line log
 	l = log --pretty=format:"%C(yellow)%h\\ %ad%Cred%d\\ %Creset%s%Cblue\\ [%cn]" --decorate --date=short 
@@ -82,14 +79,12 @@
 	b = rev-parse --abbrev-ref HEAD 
 ### Aside from providing one-line logs, it also shows the branching in/out
 	hist = log --pretty=format:'%h %ad | %s%d [%an]' --graph --date=short
-### ?
-	ec = config --global -e
 
 ### Forced Pull:
 > You have a local branch (e.g. for reviewing), but someone else did a forced push update on the remote branch. A regular git pull will fail, but this will just set the local branch to match the remote branch. BEWARE: this will overwrite any local commits you have made on this branch that haven't been pushed.
 
 	pullf = !sh -c \"git reset --hard origin/$(git rev-parse --abbrev-ref HEAD)\"
-
+# Complex aliases
 ### Pull only the current branch and dont update refs of all remotes
 	pullhead = "!f() { \
 	local b=${1:-$(git rev-parse --abbrev-ref HEAD)}; \
@@ -128,3 +123,6 @@
 	git checkout $b; \
 	git rebase develop; \
 	}; f"
+# Random
+### Random dad joke if typo on git add 
+	dad = !curl https://icanhazdadjoke.com/ && echo 
