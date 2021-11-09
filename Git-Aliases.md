@@ -1,10 +1,10 @@
 ## Random
-
+---
 ### Random dad joke if typo on git add 
 	dad = !curl https://icanhazdadjoke.com/ && echo 
 
 ## Git Flow Operations
-
+---
 ### Add file, add and commit all, add patch
 	a = add
 	ac = !git add . && git commit -am
@@ -46,10 +46,17 @@
 ### ?
 	bclean = "!f() { DEFAULT=$(git default); git branch --merged ${1-$DEFAULT} | grep -v " ${1-$DEFAULT}$" | xargs git branch -d; }; f" 
 	bdone = "!f() { DEFAULT=$(git default); git checkout ${1-$DEFAULT} && git up && git bclean ${1-$DEFAULT}; }; f"
-### Branch Delete: <br/> This checks out your local master branch and deletes all local branches that have already been merged to master
+
+### Branch Delete: 
+>This checks out your local master branch and deletes all local branches that have already been merged to master
+
 	brd = !sh -c \"git checkout master && git branch --merged | grep -v '\\*' | xargs -n 1 git branch -d\"
-### Branch Delete Here:<br/> Deletes all local branches that have already been merged to the branch that you're currently on
+
+### Branch Delete Here:
+> Deletes all local branches that have already been merged to the branch that you're currently on
+
 	brdhere = !sh -c \"git branch --merged | grep -v '\\*' | xargs -n 1 git branch -d\"
+
 ### Push everything to remote
 	pushitgood = push -u origin --all
 ### Push current to remote
@@ -61,6 +68,7 @@
 	ria = !git rebase -i 'git merge-base HEAD master'
 
 ## History / Listing
+---
 
 ### One-line log
 	l = log --pretty=format:"%C(yellow)%h\\ %ad%Cred%d\\ %Creset%s%Cblue\\ [%cn]" --decorate --date=short 
@@ -77,7 +85,9 @@
 ### ?
 	ec = config --global -e
 
-### Forced Pull:<br/> You have a local branch (e.g. for reviewing), but someone else did a forced push update on the remote branch. A regular git pull will fail, but this will just set the local branch to match the remote branch. BEWARE: this will overwrite any local commits you have made on this branch that haven't been pushed.
+### Forced Pull:
+> You have a local branch (e.g. for reviewing), but someone else did a forced push update on the remote branch. A regular git pull will fail, but this will just set the local branch to match the remote branch. BEWARE: this will overwrite any local commits you have made on this branch that haven't been pushed.
+
 	pullf = !sh -c \"git reset --hard origin/$(git rev-parse --abbrev-ref HEAD)\"
 
 ### Pull only the current branch and dont update refs of all remotes
