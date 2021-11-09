@@ -60,8 +60,8 @@
 ### Merge Test
 	mergetest = "!f(){ git merge --no-commit --no-ff \"$1\"; git merge --abort; echo \"Merge aborted\"; };f "
 ### Rebase interactive against master and dev
-	ria = !git rebase -i 'git merge-base HEAD master'
-    rid = !git rebase -i 'git merge-base HEAD master'
+	ria = !git rebase -i $(git merge-base HEAD master)
+    rid = !git rebase -i $(git merge-base HEAD develop)
 
 ## History / Listing
 
