@@ -6,6 +6,8 @@
     c = commit --verbose
 	co = checkout 
     p = push
+### Status
+    s = status -sb
 ### Stash and list stashes
 	st = stash
 	stl = stash list
@@ -13,6 +15,8 @@
 	d = diff
 	ds = diff --stat
 	dc = diff --cached
+### Add remote origin 
+	rao = remote add origin
 # Feature improving aliases
 
 ## Git Flow Operations
@@ -27,20 +31,23 @@
 	cod = checkout develop
 ### Sync and cleanup with remote
 	up = !git pull --rebase --prune $@ && git submodule update --init --recursive 
+### Pushes current branch
+	done = !git push origin HEAD 
 ### Creates a savepoint commit
 	save = !git add -A && git commit -m 'SAVEPOINT' 
 ### Creates a wip commit
 	wip = !git add -u && git commit -m "WIP" 
 ### Go back a single commit
 	undo = reset HEAD~1 --mixed 
-
 ### Reset working directory discarding/removing all files
 	res = !git reset --hard 
 ### Pushes current branch
-	done = !git push origin HEAD 
+	done = !git push -u origin HEAD
+	mr = push -u origin HEAD
 ### Create a silent savepoint commit and reset back a commit
 	wipe = !git add -A && git commit -qm 'WIPE SAVEPOINT' && git reset HEAD~1 --hard 
-
+### Add all, commit, and push in one
+	rdone = "!f() { git ac \"$1\"; git done; };f"
 ### Branch Delete: 
 >This checks out your local master branch and deletes all local branches that have already been merged to master
 
@@ -55,8 +62,6 @@
 	pushitgood = push -u origin --all
 ### Push current to remote
 	po = !echo 'Ah push it' && git push origin && echo 'PUSH IT REAL GOOD'
-### Add current branch to remote ??
-	rao = remote add origin
 ### Merge Test
 	mergetest = "!f(){ git merge --no-commit --no-ff \"$1\"; git merge --abort; echo \"Merge aborted\"; };f "
 ### Rebase interactive against master and dev
@@ -73,6 +78,8 @@
 	la = "!git config -l | grep alias | cut -c 7-" 
 ### List branches sorted by last modified
 	lb = "!git for-each-ref --sort='-authordate' --format='%(authordate)%09%(objectname:short)%09%(refname)' refs/heads | sed -e 's-refs/heads/--'"
+### List branches and their tracked remotes
+	lbr = branch -vv
 ### Display current branch
 	b = rev-parse --abbrev-ref HEAD 
 ### Aside from providing one-line logs, it also shows the branching in/out
