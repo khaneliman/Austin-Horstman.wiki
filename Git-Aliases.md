@@ -1,6 +1,4 @@
 
-# Git Aliases
-
 ## Random
 
 ### random dad joke if typo on git add 
